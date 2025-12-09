@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Login Funcionário</title>
+<link rel="stylesheet" href="styles.css">
+<script src="header.js"></script>
+</head>
+<body>
+
+<header>Login Funcionário</header>
+
+<div class="container">
+
+<form id="f">
+  <label>Login</label>
+  <input id="login">
+
+  <label>Senha</label>
+  <input id="senha" type="password">
+
+  <button type="submit">Entrar</button>
+</form>
+
+<p><a href="cadastro_func.html">Cadastrar funcionário</a></p>
+
+</div>
+
+<script>
+f.onsubmit = async e => {
+  e.preventDefault();
+
+  const r = await fetch("/api/func/login", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      login: login.value,
+      senha: senha.value
+    })
+  });
+
+  const j = await r.json();
+
+  if (!j.ok) return alert("Login incorreto");
+
+  localStorage.funcionario = JSON.stringify(j);
+  location = "chamar.html";
+};
+</script>
+
+</body>
+</html>
+

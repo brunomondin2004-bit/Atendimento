@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Gerar Senha</title>
+<link rel="stylesheet" href="styles.css">
+<script src="header.js"></script>
+</head>
+<body>
+
+<header>Gerar Senha</header>
+
+<div class="container">
+<form id="f">
+
+<label>Nome</label>
+<input id="nome" required>
+
+<label>CPF</label>
+<input id="cpf" required>
+
+<label>Tipo de Atendimento</label>
+<select id="tipo">
+  <option>Normal</option>
+  <option>Preferencial</option>
+  <option>Saque</option>
+  <option>Depósito</option>
+  <option>Atendimento ao gerente</option>
+  <option>Abertura de conta</option>
+</select>
+
+<label>Gênero</label>
+<select id="genero">
+  <option>Masculino</option>
+  <option>Feminino</option>
+  <option>Não-binário</option>
+  <option>Trans</option>
+  <option>Outro</option>
+</select>
+
+<button type="submit">Gerar Senha</button>
+</form>
+</div>
+
+<script>
+f.onsubmit = async e => {
+  e.preventDefault();
+  const r = await fetch("/api/ticket", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      nome: nome.value,
+      cpf: cpf.value,
+      genero: genero.value,
+      tipo: tipo.value
+    })
+  });
+
+  localStorage.ticketAtual = await r.text();
+  location = "ticket.html";
+};
+</script>
+
+</body>
+</html>
+

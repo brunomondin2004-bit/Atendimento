@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Atendimento Bancário</title>
+<link rel="stylesheet" href="styles.css">
+<script src="header.js"></script>
+
+<style>
+/* Centralizar conteúdo da tela */
+.main-center {
+  height: calc(100vh - 120px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Botão grande de gerar senha */
+.btn-gerar {
+  background: #00A99D;
+  color: white;
+  border: none;
+  padding: 25px 50px;
+  border-radius: 15px;
+  font-size: 32px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 15px #0003;
+  transition: 0.3s;
+}
+
+.btn-gerar:hover {
+  background: #00877C;
+  transform: scale(1.05);
+}
+</style>
+
+</head>
+<body>
+
+<header>Atendimento Bancário</header>
+
+<div class="main-center">
+  <button class="btn-gerar" onclick="location.href='cadastro.html'">
+    ➕ GERAR SENHA
+  </button>
+</div>
+
+</body>
+</html>
+

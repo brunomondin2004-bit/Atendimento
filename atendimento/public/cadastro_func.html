@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Cadastrar Funcionário</title>
+<link rel="stylesheet" href="styles.css">
+<script src="header.js"></script>
+</head>
+<body>
+
+<header>Cadastrar Funcionário</header>
+
+<div class="container">
+
+<form id="f">
+  <label>Nome</label>
+  <input id="nome">
+
+  <label>Login</label>
+  <input id="login">
+
+  <label>Senha</label>
+  <input id="senha" type="password">
+
+  <button type="submit">Cadastrar</button>
+</form>
+
+<p><a href="login_func.html">Voltar</a></p>
+
+</div>
+
+<script>
+f.onsubmit = async e => {
+  e.preventDefault();
+
+  const r = await fetch("/api/func/cadastro", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      nome: nome.value,
+      login: login.value,
+      senha: senha.value
+    })
+  });
+
+  const j = await r.json();
+
+  if (j.ok) {
+    alert("Funcionário cadastrado!");
+    location = "login_func.html";
+  }
+};
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ticket</title>
+<link rel="stylesheet" href="styles.css">
+<script src="header.js"></script>
+</head>
+<body>
+
+<header>Ticket Gerado</header>
+
+<div class="container" id="box"></div>
+
+<script>
+const t = JSON.parse(localStorage.ticketAtual || "null");
+
+box.innerHTML = `
+<h2>Senha Nº ${t.numero}</h2>
+<b>${t.tipo}</b><br><br>
+${t.nome}<br>
+${t.cpf}<br>
+${t.genero}<br>
+${t.hora}<br>
+`;
+</script>
+
+</body>
+</html>
+

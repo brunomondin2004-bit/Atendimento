@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+<header>Login</header>
+
+<div class="container">
+
+  <form id="form">
+    <label>Login</label>
+    <input id="login" required>
+
+    <label>Senha</label>
+    <input id="senha" type="password" required>
+
+    <button type="submit">Entrar</button>
+  </form>
+
+  <p><a href="cadastro_usuario.html">Criar nova conta</a></p>
+
+</div>
+
+<script>
+form.onsubmit = async (e) => {
+  e.preventDefault();
+
+  const res = await fetch("/api/login", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      login: login.value,
+      senha: senha.value
+    })
+  });
+
+  const j = await res.json();
+
+  if (!j.ok) return alert(j.error);
+
+  localStorage.user = JSON.stringify(j);
+
+  if (j.tipo === "admin") location = "lista.html";
+  else location = "cadastro.html";
+};
+</script>
+
+</body>
+</html>
+

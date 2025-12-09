@@ -1,0 +1,18 @@
+{
+  "tickets": [],
+  "contador": 1,
+  "funcionarios": [
+    {
+      "id": 1,
+      "nome": "Administrador",
+      "login": "admin",
+      "senha": "123"
+    },
+    {
+      "nome": "Bruno de Vaargas",
+      "login": "Kai",
+      "senha": "123",
+      "id": 2
+    }
+  ]
+}

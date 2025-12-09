@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Painel do Atendente</title>
+<link rel="stylesheet" href="styles.css">
+<script src="header.js"></script>
+</head>
+<body>
+
+<script>
+const func = JSON.parse(localStorage.funcionario || "null");
+if (!func) {
+  alert("Acesso restrito!");
+  location = "login_func.html";
+}
+</script>
+
+<header>Painel do Atendente</header>
+
+<div class="container">
+  <h2>Bem-vindo, <span id="nomeFunc"></span></h2>
+
+  <button onclick="chamarProximo()">Chamar Próxima Senha</button>
+
+  <div id="msg"></div>
+
+  <p><a href="painel.html">Abrir Painel</a></p>
+  <p><a href="#" onclick="logout()">Sair</a></p>
+</div>
+
+<script>
+document.getElementById("nomeFunc").innerText = func.nome;
+
+async function chamarProximo() {
+  const r = await fetch("/api/chamar", { method: "POST" });
+  const j = await r.json();
+
+  if (!j.ok) {
+    msg.innerHTML = "Nenhuma senha na fila!";
+    msg.style.color = "red";
+    return;
+  }
+
+  msg.style.color = "green";
+  msg.innerHTML = "Chamando senha nº " + j.ticket.numero;
+}
+
+function logout() {
+  localStorage.removeItem("funcionario");
+  location = "login_func.html";
+}
+</script>
+
+</body>
+</html>
+

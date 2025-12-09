@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Lista de Senhas</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<script>
+if (!localStorage.funcionario) {
+  alert("Acesso restrito!");
+  location = "login_func.html";
+}
+</script>
+
+<header>Lista de Senhas</header>
+
+<div class="container" id="lista"></div>
+
+<script>
+async function carregar() {
+  const r = await fetch("/api/tickets");
+  const dados = await r.json();
+  lista.innerHTML = "";
+  dados.forEach(t => {
+    lista.innerHTML += `
+      <div class="ticket-list">
+        <b>Senha ${t.numero}</b> — ${t.tipo}<br>
+        ${t.nome} (CPF: ${t.cpf})<br>
+        ${t.genero}<br>
+        <small>${t.hora}</small>
+      </div>
+    `;
+  });
+}
+carregar();
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Painel Bancário</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Botão circular de início movido para a esquerda -->
+<div id="btnHomePainel">🏠</div>
+
+<style>
+#btnHomePainel {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 55px;
+  height: 55px;
+  background: #00A99D;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  cursor: pointer;
+  box-shadow: 0 0 10px #0004;
+  z-index: 9999;
+}
+#btnHomePainel:hover {
+  background: #00877C;
+}
+</style>
+
+<script>
+document.getElementById("btnHomePainel").onclick = () => {
+  location.href = "index.html";
+};
+</script>
+
+<header>Painel de Chamadas</header>
+
+<div class="container">
+  <h2 id="atual">Aguardando chamada...</h2>
+  <div id="anteriores"></div>
+</div>
+
+<script>
+async function atualizar() {
+  const r = await fetch("/api/chamadas");
+  const d = await r.json();
+
+  atual.innerHTML = d.atual ? "Senha Nº " + d.atual.numero : "Aguardando...";
+
+  anteriores.innerHTML = "";
+
+  d.lista.forEach(s => {
+    anteriores.innerHTML += `
+      <div class="ticket-list">Nº ${s.numero} — ${s.tipo}</div>
+    `;
+  });
+}
+setInterval(atualizar, 900);
+</script>
+
+</body>
+</html>
+
